@@ -24,6 +24,16 @@ info = subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout
 npages = int(re.search(r"Pages:\s+(\d+)", info).group(1))
 if "432 x 648" not in info:
     errors.append("PDF: trim size is not 6 x 9 in")
+# KDP (no bleed) rejects any text closer than 0.25 in to the trim; we require 0.3 in for a buffer.
+bbox = subprocess.run(["pdftotext", "-bbox", pdf, "-"], capture_output=True, text=True).stdout
+edge_hits = set()
+for pn, pg in enumerate(bbox.split("<page ")[1:], 1):
+    W, H = [float(x) for x in re.findall(r'width="([\d.]+)" height="([\d.]+)"', pg)[0]]
+    for a, b, c, d in re.findall(r'xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)"', pg):
+        if min(float(a), float(b), W - float(c), H - float(d)) < 0.3 * 72:
+            edge_hits.add(pn)
+if edge_hits:
+    errors.append(f"PDF: text within 0.3 in of the trim edge (KDP margin error) on pages {sorted(edge_hits)[:10]}")
 if not preview and not cfg.get("app_url_final"):
     errors.append("config: app_url_final is false (set the final app URL before shipping)")
 
