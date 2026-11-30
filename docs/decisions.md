@@ -55,7 +55,7 @@ Skipped on purpose (Daniel Hart already leads, a new brand would cannibalize it)
 - Chapter quiz answers live in one two-column Answer Key at the back.
 
 ## Layout (paperback)
-- Trim 6 x 9 in, B&W, no bleed. Body Literata 10.5 pt, headings and tables Inter.
+- Trim 6 x 9 in, standard color (whole series, owner decision Nov 2026; the B&W layout is kept only as `--bw`), no bleed. Color layout: `layout/book_color.css`, official FHWA sign art, about 156 to 168 pages; covers are made from these page counts, so any change that moves a page count needs a new cover spine. Body Literata 10.5 pt, headings and tables Inter.
 - Margins: inside 0.75 in, outside 0.5 in, top 0.6 in, bottom 0.65 in (KDP minimum inside 0.375 in up to 150 pages, 0.5 in for 151 to 300). Running heads and page numbers are pinned next to the text block (heads 0.40 in, folios 0.36 in from the trim) because KDP rejects text within 0.25 in of the trim; `check_book.py` fails any text within 0.3 in.
 - Chapter practice card at the end of every chapter: QR + short URL to that chapter's online practice.
 - EPUB: same text, links instead of QR codes, must parse cleanly.

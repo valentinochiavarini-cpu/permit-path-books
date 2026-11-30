@@ -14,8 +14,10 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--state")
 ap.add_argument("--code")
 ap.add_argument("--core-only", action="store_true")
-ap.add_argument("--color", action="store_true", help="compact layout for the standard color paperback (fewer pages); output gets a _Color suffix")
+ap.add_argument("--color", action="store_true", help="kept for old commands; color is the default")
+ap.add_argument("--bw", action="store_true", help="old black and white layout (not published)")
 args = ap.parse_args()
+args.color = not args.bw
 if args.core_only:
     state, code, sdir = "Sample State", None, ROOT / "core" / "sample"
 else:
@@ -152,17 +154,6 @@ full = full.replace("{{STATE}}", state)
 if state[:1] in "AEIOU" and re.search(rf"\b[Aa] {state}\b", full):
     errors.append(f"article: 'a {state}' should be 'an {state}'")
 full = re.sub(r"\[APP-LINK:(\d+)\]", rf"{SHORT}/ch/\1", full)
-if args.color:  # the color edition prints the signs in color: swap the two B&W notes
-    COLOR_TEXT = [
-        ("The book is printed in black and white to keep it affordable. Road signs are learned partly by color, so every color is named in the text, and the online flashcards show every sign in full color.",
-         "Road signs are learned partly by color. This book prints every sign in full color and names each color in the text, and the online flashcards let you drill them."),
-        ("The print in this book is black and white, so colors are named in words.",
-         "The signs in this book are printed in color, and each color is also named in words."),
-    ]
-    for a, b in COLOR_TEXT:
-        if a not in full:
-            errors.append(f"color edition: B&W note not found: {a[:50]}")
-        full = full.replace(a, b)
 (OUT / f"{stem}.md").write_text(full)
 
 APP_BOX = (f'<div class="app-box"><img src="qr/home.svg"><div><div class="app-kicker">Free with this book</div>'
@@ -312,11 +303,11 @@ render(_final)
 emd = full.replace("{{APP_BOX}}", APP_MD)
 emd = re.sub(r"\*\*Practice this chapter online:\*\* scan the code or go to (\S+/ch/\d+)", rf"**Practice this chapter online:** go to [\1](https://\1)", emd)
 emd = emd.replace(f"https://{SHORT}", BASE)
-# Ebook wording: the print edition is black and white, the ebook is not
+# Ebook wording: e-readers may be black and white, so the ebook does not promise printed color
 EBOOK_SWAPS = [
-    ("The book is printed in black and white to keep it affordable. Road signs are learned partly by color, so every color is named in the text, and the online flashcards show every sign in full color.",
+    ("Road signs are learned partly by color. This book prints every sign in full color and names each color in the text, and the online flashcards let you drill them.",
      "Road signs are learned partly by color. Every color is also named in the text, so this ebook works on any e-reader, including black and white screens, and the online flashcards show every sign in full color."),
-    ("The print in this book is black and white, so colors are named in words.",
+    ("The signs in this book are printed in color, and each color is also named in words.",
      "Each color is also named in words, so you can learn it on any screen."),
 ]
 for a, b in EBOOK_SWAPS:

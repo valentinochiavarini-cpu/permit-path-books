@@ -28,6 +28,6 @@ You are about to take two tests: a written knowledge test, usually on a screen a
 4. Practice the same chapter online until you score 90 percent or better.
 5. When every chapter is done, take Mock Exam 1. Review every miss. Take Mock Exam 2 a few days later.
 
-> **Road tip:** The book is printed in black and white to keep it affordable. Road signs are learned partly by color, so every color is named in the text, and the online flashcards show every sign in full color.
+> **Road tip:** Road signs are learned partly by color. This book prints every sign in full color and names each color in the text, and the online flashcards let you drill them.
 
 {{APP_BOX}}
