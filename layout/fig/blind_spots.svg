@@ -16,7 +16,7 @@
   <g stroke="#fff" stroke-width="2" stroke-dasharray="14 10"><path d="M132,0 V250 M204,0 V250"/></g>
 
   <!-- mirror views (light blue): inside mirror straight back, side mirrors back along each side -->
-  <g fill="#9ec3e6" fill-opacity="0.75" stroke="#003F87" stroke-width="1">
+  <g fill="#adc8e3" stroke="#003F87" stroke-width="1">
     <polygon points="160,140 176,140 194,250 142,250"/>
     <polygon points="149,92 96,250 135,250 148,140"/>
     <polygon points="187,92 240,250 201,250 188,140"/>

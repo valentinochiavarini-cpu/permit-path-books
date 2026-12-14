@@ -8,14 +8,14 @@
     <marker id="standard_drink_arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c1c1c"/></marker>
   </defs>
   <path d="M51,30 L99,30 L94,142 L56,142 Z" fill="#f4f8fb" stroke="#1c1c1c" stroke-width="1.5"/>
-  <path d="M52.4,42 L97.6,42 L94,141 L56,141 Z" fill="#FFCD00" opacity="0.85"/>
+  <path d="M52.4,42 L97.6,42 L94,141 L56,141 Z" fill="#ffd426"/>
   <path d="M51.6,34 L98.4,34 L97.6,42 L52.4,42 Z" fill="#fff" stroke="#bbb" stroke-width="0.6"/>
   <path d="M204,30 C202,72 216,86 230,86 C244,86 258,72 256,30 Z" fill="#f4f8fb" stroke="#1c1c1c" stroke-width="1.5"/>
-  <path d="M205,56 C208,78 218,84 230,84 C242,84 252,78 255,56 Z" fill="#8c1d3c" opacity="0.85"/>
+  <path d="M205,56 C208,78 218,84 230,84 C242,84 252,78 255,56 Z" fill="#9d3f59"/>
   <rect x="228" y="86" width="4" height="52" fill="#f4f8fb" stroke="#1c1c1c" stroke-width="1.2"/>
   <ellipse cx="230" cy="139" rx="22" ry="4" fill="#f4f8fb" stroke="#1c1c1c" stroke-width="1.5"/>
   <path d="M368,98 L402,98 L398,142 L372,142 Z" fill="#f4f8fb" stroke="#1c1c1c" stroke-width="1.5"/>
-  <path d="M369.2,112 L400.8,112 L398,136 L372,136 Z" fill="#b5651d" opacity="0.85"/>
+  <path d="M369.2,112 L400.8,112 L398,136 L372,136 Z" fill="#c07c3f"/>
   <rect x="372" y="136" width="26" height="6" fill="#d8e2ea" stroke="#1c1c1c" stroke-width="1"/>
   <text x="152" y="102" font-size="30" font-weight="700" fill="#1c1c1c" text-anchor="middle">=</text>
   <text x="308" y="102" font-size="30" font-weight="700" fill="#1c1c1c" text-anchor="middle">=</text>
